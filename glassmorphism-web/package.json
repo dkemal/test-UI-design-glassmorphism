@@ -1,0 +1,20 @@
+{
+  "name": "glassmorphism-web",
+  "version": "1.0.0",
+  "description": "A simple web project showcasing glassmorphism with a dark background.",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "live-server src"
+  },
+  "keywords": [
+    "glassmorphism",
+    "web",
+    "design"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}
