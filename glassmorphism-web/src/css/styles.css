@@ -1,37 +1,195 @@
 body {
-    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+    /* Dégradé superposé au-dessus de l'image */
+    background-image: url('black_wavy.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    /* Faire en sorte que l'image couvre toute la page */
+    background-size: cover;
+    /* Fixe l'arrière-plan pour l'effet full-page lors du scroll */
+    background-attachment: fixed;
     margin: 0;
+    padding: 0;
+    min-height: 100vh;
     font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+}
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+:root {
+    --blur: 20px;
+    --opacity: 0.1;
+    --borderWidth: 0px;
+    --borderColor: rgba(158, 205, 197, 0.5);
+    --bgColor: 17, 19, 49;
+    --shadowColor: rgba(0, 0, 0, 0.2);
+    --innerShadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+    --highlightOpacity: 0.3;
+
+    /* Nouvelle palette de couleurs */
+    --primary: 61, 223, 196;     /* Violet électrique */
+    --secondary: 0, 210, 190;    /* Turquoise vif */
+    --accent: 255, 126, 179;     /* Rose néon */
+    --accent2: 255, 183, 43;     /* Orange doré */
+    --text: 255, 255, 255;
+    
+    /* Gradients prédéfinis */
+    --gradientPrimary: linear-gradient(135deg, 
+        rgba(var(--primary), 0.8) 0%,
+        rgba(var(--secondary), 0.8) 100%
+    );
+    
+    /* Variables pour le bouton */
+    --buttonBlur: 10px;
+    --buttonOpacity: 0.8;
+    --buttonBorderWidth: 0px;
+    --buttonBorderColor: rgba(var(--accent), 0.5);
+    --buttonBgColor: rgb(var(--accent));
 }
 
 .pane {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    width: 300px;
+
+    border-radius: 5px;
+    backdrop-filter: blur(var(--blur));
+    border: var(--borderWidth) solid var(--borderColor);
+    box-shadow:
+        0 10px 20px var(--shadowColor),
+        0 6px 6px var(--shadowColor),
+        inset 0 0 5px rgba(255, 255, 255, var(--highlightOpacity));
+    background: rgba(var(--bgColor), 0.06);
     position: relative;
 }
 
+/* Visible vertical handle placed in the center of the divider */
+.divider {
+    width: 10px;
+    cursor: col-resize;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.divider .handle {
+    width: 6px;
+    height: 56px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+    transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+    transform: translateX(0);
+    pointer-events: none; /* let the parent divider receive pointer events for dragging */
+}
+
+.divider:hover .handle {
+    transform: scaleX(1.05);
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+    box-shadow: 0 4px 12px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* Improve touch target and visual affordance for the divider */
+.divider::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    width: 28px; /* larger invisible hit area for easier drag on touch devices */
+    height: calc(100% - 16px);
+    border-radius: 6px;
+    background: transparent;
+}
+.pane::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.5),
+        transparent
+    );
+    border-radius: 20px 20px 0;
+}
+
+.pane::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        to bottom,
+        rgba(var(--bgColor), 0.3),
+        rgba(var(--bgColor), 0.2)
+    );
+    border-radius: 0 0 20px 20px;
+}
+
+
 .button {
-    background: rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+  
+    bottom: 20px;
+    right: 20px;
+    padding: 12px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 25px;
+    background: var(--gradientPrimary);
+    backdrop-filter: blur(var(--buttonBlur));
     color: white;
-    border-radius: 10px;
-    padding: 12px 24px;
+    font-size: 12px;
     cursor: pointer;
-    font-size: 16px;
+    box-shadow:
+        inset 0 0 5px rgba(255, 255, 255, var(--highlightOpacity));
     transition: all 0.3s ease;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+}
+
+
+.button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.5),
+        transparent
+    );
+    border-radius: 10px 10px 0;
+}
+
+.button::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        to bottom,
+        rgba(var(--bgColor), 0.5),
+
+    );
+    border-radius: 0 0 20px 20px;
 }
 
 .button:hover {
@@ -39,3 +197,788 @@ body {
     transform: translateY(-2px);
     box-shadow: 0 8px 16px 0 rgba(31, 38, 135, 0.37);
 }
+
+/* Layout additions for app */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 50;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    backdrop-filter: blur(6px);
+    color: #fff;
+}
+.topbar .app-title { margin: 0 0 0 12px; font-size: 18px; }
+.topbar .btn.small { margin-left: 10px; padding: 6px 10px; font-size: 13px; }
+
+.layout {
+    display: flex;
+    flex: 1;
+    position: relative;
+    width: 100%;
+    margin-top: 60px;
+    height: calc(100vh - 60px);
+    overflow: hidden;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 60px;
+    bottom: 0;
+    width: 280px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, 
+        rgba(var(--accent), 0.05) 0%,
+        rgba(var(--accent), 0.02) 100%
+    );
+    border-right: 1px solid rgba(var(--accent), 0.1);
+    backdrop-filter: blur(8px) saturate(120%);
+    transition: transform 0.3s ease;
+    z-index: 100;
+}
+
+.sidebar nav ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.sidebar nav li {
+    margin: 16px 0;
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 28px !important;
+    background: var(--gradientPrimary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-right: 8px;
+}
+
+.menu-section {
+    margin: 24px 0;
+}
+
+.menu-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(var(--primary), 0.6);
+    margin: 0 0 12px 12px;
+    letter-spacing: 1px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(var(--text), 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.sidebar nav a:hover, .sidebar nav a.active {
+    background: var(--gradientPrimary);
+    color: rgb(var(--text));
+}
+
+.material-icons {
+    color: rgba(var(--text), 0.9);
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+.sidebar nav a .material-icons {
+    margin-right: 12px;
+    color: rgba(var(--primary), 0.9);
+    transition: color 0.2s ease;
+}
+
+.sidebar nav a:hover .material-icons {
+    color: rgba(var(--text), 1);
+}
+
+.menu-badge {
+    position: absolute;
+    right: 12px;
+    background: rgba(var(--accent2), 0.2);
+    color: rgb(var(--accent2));
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.menu-badge.new {
+    background: rgba(var(--secondary), 0.2);
+    color: rgb(var(--secondary));
+}
+
+.menu-badge.alert {
+    background: rgba(var(--accent), 0.2);
+    color: rgb(var(--accent));
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, 
+        rgba(var(--primary), 0.05) 0%,
+        transparent 100%
+    );
+}
+
+.storage-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(var(--text), 0.7);
+}
+
+.storage-info .material-icons {
+    font-size: 20px;
+    color: rgba(var(--primary), 0.8);
+}
+
+.storage-details {
+    flex: 1;
+}
+
+.storage-text {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.storage-bar {
+    height: 4px;
+    background: rgba(var(--text), 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.storage-fill {
+    height: 100%;
+    background: var(--gradientPrimary);
+    border-radius: 2px;
+}
+
+/* Notification badge dans la topbar */
+.notification-btn {
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: rgb(var(--accent));
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    border: 2px solid rgb(var(--bgColor));
+}
+.sidebar nav ul { list-style: none; padding: 0; margin: 0; }
+.sidebar nav li { margin: 12px 0; }
+.sidebar nav a { color: #eaeefb; text-decoration: none; font-weight: 600; }
+
+.content {
+    position: absolute;
+    left: 280px;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.editor-with-annotations {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+.editor {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1;
+    background: linear-gradient(180deg, 
+        rgba(var(--accent), 0.03) 0%,
+        rgba(var(--accent), 0.01) 100%
+    );
+    box-sizing: border-box;
+}
+
+.editor-toolbar {
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.editor-toolbar .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    min-width: max-content;
+    white-space: nowrap;
+    height: auto;
+}
+
+.editor-toolbar .material-icons {
+    font-size: 12px;
+}
+
+.editor textarea#editorArea {
+    flex: 1;
+    width: 100%;
+    min-height: calc(100vh - 500px);
+    resize: none;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(var(--accent), 0.1);
+    outline: none;
+    background: rgba(255,255,255,0.02);
+    color: rgb(var(--text));
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+.editor textarea#editorArea:focus {
+    border-color: rgba(var(--accent), 0.3);
+    box-shadow: 0 0 0 3px rgba(var(--accent), 0.1);
+}
+.player-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+     padding: 10px;
+}
+
+.player-panel {
+    padding: 24px;
+    background: linear-gradient(135deg, 
+        rgba(var(--primary), 0.15) 0%,
+        rgba(var(--primary), 0.05) 100%
+    );
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+}
+
+
+.player-controls {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(var(--primary), 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.player-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: 
+         rgba(var(--primary), 0.4);
+   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.1),
+        inset 0 4px 4px rgba(255, 255, 255, 0.1),
+        inset 0 -4px 4px rgba(0, 0, 0, 0.2),
+        inset 4px 0 4px rgba(255, 255, 255, 0.1),
+        inset -4px 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.player-btn::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+  
+    top: -75%;
+    left: -75%;
+    transform: rotate(35deg);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.player-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.15),
+        inset 0 6px 6px rgba(255, 255, 255, 0.2),
+        inset 0 -6px 6px rgba(0, 0, 0, 0.1),
+        inset 6px 0 6px rgba(255, 255, 255, 0.1),
+        inset -6px 0 6px rgba(0, 0, 0, 0.15);
+}
+
+.player-btn:hover::before {
+    top: -45%;
+    left: -45%;
+}
+
+.player-btn:active {
+    transform: scale(0.95);
+    box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.1),
+        inset 0 3px 3px rgba(255, 255, 255, 0.15),
+        inset 0 -3px 3px rgba(0, 0, 0, 0.15),
+        inset 3px 0 3px rgba(255, 255, 255, 0.1),
+        inset -3px 0 3px rgba(0, 0, 0, 0.1);
+}
+
+.player-btn .material-icons {
+    font-size: 24px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.player h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.file-input {
+    margin-bottom: 16px;
+}
+
+.file-input input[type="file"] {
+    display: none;
+}
+
+.file-input .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: rgba(var(--primary), 0.1);
+    color: rgb(var(--text));
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.file-input .btn:hover {
+    background: rgba(var(--primary), 0.2);
+}
+
+.player-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+}
+
+.file-upload {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-upload input[type="file"] {
+    display: none;
+}
+
+.player audio {
+    width: 100%;
+    border-radius: 12px;
+    background: transparent;
+    margin: 8px 0;
+}
+
+.player-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+}
+
+/* Player: progress and fake waveform */
+.player {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.audio-progress {
+    height: 8px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 6px 10px rgba(0,0,0,0.25);
+}
+.audio-progress:focus { outline: none; box-shadow: 0 0 0 3px rgba(61,169,191,0.12); }
+.audio-progress-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(var(--secondary),0.95), rgba(var(--primary),0.85));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: width 120ms linear;
+}
+
+.waveform {
+    display: grid;
+    grid-template-columns: repeat(80, 1fr);
+    gap: 4px;
+    align-items: end;
+    height: 44px;
+    padding: 6px 0;
+    width: 100%;
+}
+.waveform .bar {
+    --h: 40%;
+    width: 100%;
+    height: var(--h);
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04));
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 6px 12px rgba(0,0,0,0.25);
+    transform-origin: bottom center;
+    animation: wavePulse 1.6s ease-in-out infinite;
+}
+.waveform .bar:nth-child(2n) { animation-delay: 80ms; }
+.waveform .bar:nth-child(3n) { animation-delay: 140ms; }
+.waveform .bar:nth-child(4n) { animation-delay: 200ms; }
+
+@keyframes wavePulse {
+    0% { transform: scaleY(0.6); opacity: 0.9; }
+    50% { transform: scaleY(1.0); opacity: 1; }
+    100% { transform: scaleY(0.6); opacity: 0.9; }
+}
+
+/* when audio is playing we can add .playing to waveform to increase amplitude */
+.waveform.playing .bar { animation-duration: 1s; }
+
+.seek-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 140px;
+}
+
+#seek {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(var(--accent2), 0.2);
+}
+
+#volume {
+    width: 100px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(var(--accent2), 0.2);
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: rgb(var(--accent2));
+    cursor: pointer;
+    margin-top: -6px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: rgba(var(--accent2), 0.2);
+    border-radius: 2px;
+}
+
+.modal { position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; z-index:200; }
+.modal .modal-content { width: 340px; padding: 18px; }
+.modal input { width: 100%; padding:8px 10px; border-radius:8px; border: none; margin-bottom:10px; }
+.modal-actions { display:flex; gap:8px; justify-content:flex-end; }
+
+.topbar .top-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon { 
+    background: transparent; 
+    border: none; 
+    color: white; 
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.icon .material-icons {
+    font-size: 24px;
+}
+
+.icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+.btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); color: #fff; padding:8px 12px; border-radius:8px; cursor:pointer; }
+.status { margin-left:8px; font-size:13px; opacity:0.9 }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .content {
+        margin-left: 0;
+    }
+
+    .player-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .volume-container {
+        width: 100%;
+    }
+
+    #volume {
+        width: 100%;
+}
+
+}
+
+/* Styles pour les annotations */
+.annotations {
+    flex: 0 0 var(--annotations-width, 120px); /* fixed basis controlled by CSS var */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    background: linear-gradient(135deg,
+        rgba(var(--primary), 0.1),
+        rgba(var(--primary), 0.05)
+    );
+    box-sizing: border-box;
+}
+
+.editor {
+    /* editor takes remaining space */
+    flex: 1 1 auto;
+    min-width: 220px;
+}
+
+/* Divider (drag handle) between editor and annotations */
+.editor-with-annotations {
+    --annotations-width: 120px; /* default, can be overwritten by JS/localStorage */
+}
+
+.divider {
+    width: 10px;
+    cursor: col-resize;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border-radius: 6px;
+    margin: 12px 4px;
+    align-self: stretch;
+    transition: background 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.divider:hover {
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+}
+
+.divider::after {
+    content: '';
+    width: 2px;
+    height: 60%;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+}
+
+.annotations-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.annotations-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1.1em;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.annotations-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.annotations-controls input[type="range"] {
+    width: 120px;
+    accent-color: rgba(255,255,255,0.8);
+    background: transparent;
+}
+
+.annotations-controls .btn.small { padding: 6px; min-width: 32px; }
+
+.annotations-header h2 .material-icons {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.annotations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.annotation-item {
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.05)
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Titre coloré pour chaque annotation */
+.annotation-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+.annotation-body {
+    padding-top: 6px;
+}
+
+/* Couleurs d'exemple pour les bandeaux de titre */
+.annotation-color-1 { background: linear-gradient(90deg, rgba(var(--primary), 0.95), rgba(var(--secondary), 0.85)); }
+.annotation-color-2 { background: linear-gradient(90deg, rgba(var(--accent), 0.95), rgba(var(--accent2), 0.85)); }
+.annotation-color-3 { background: linear-gradient(90deg, rgba(255, 126, 179, 0.95), rgba(123, 97, 255, 0.85)); }
+
+.annotation-meta {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9em;
+}
+
+.annotation-text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.5;
+}
+
+.annotation-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.annotation-item:hover .annotation-actions {
+    opacity: 1;
+}
+
+.annotations .icon {
+    padding: 4px;
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.annotations .icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* annotations .icon:hover removed */
+
+/* Floating button tweak */
+#floatingBtn { position: fixed; bottom: 24px; left: 24px; z-index: 120; }
