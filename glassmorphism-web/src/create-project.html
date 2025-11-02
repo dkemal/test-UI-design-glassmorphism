@@ -8,18 +8,77 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="project-creation-screen">
-        <div class="project-container">
-            <div class="project-header">
-                <div class="app-brand-login">
+    <div class="app">
+        <header class="topbar">
+            <div class="top-left">
+                <button id="toggleSidebar" class="icon"><span class="material-icons">menu</span></button>
+                <div class="app-brand">
                     <span class="material-icons brand-icon">graphic_eq</span>
-                    <h1>Baskerly</h1>
+                    <h1 class="app-title">Baskerly</h1>
                 </div>
-                <h2>Créer un nouveau projet</h2>
-                <p class="project-subtitle">Choisissez un modèle d'interview ou créez un projet personnalisé</p>
             </div>
+            <div class="top-right">
+                <button class="btn small notification-btn">
+                    <span class="material-icons">notifications</span>
+                    <span class="notification-badge">2</span>
+                </button>
+                <span id="userDisplay" class="user"><span class="material-icons">account_circle</span> Utilisateur</span>
+                <button id="logoutBtn" class="btn small"><span class="material-icons">logout</span> Logout</button>
+            </div>
+        </header>
 
-            <div class="project-content">
+        <div class="layout">
+            <aside class="sidebar">
+                <nav>
+                    <div class="menu-section">
+                        <h3 class="menu-title">NAVIGATION</h3>
+                        <ul>
+                            <li class="active"><a href="#" data-section="projects">
+                                <span class="material-icons">folder</span> Projets
+                            </a></li>
+                            <li><a href="#" data-section="settings">
+                                <span class="material-icons">settings</span> Paramètres
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3 class="menu-title">OUTILS</h3>
+                        <ul>
+                            <li><a href="#" data-section="transcription">
+                                <span class="material-icons">record_voice_over</span> Transcription
+                            </a></li>
+                            <li><a href="#" data-section="notes">
+                                <span class="material-icons">note</span> Notes
+                            </a></li>
+                            <li><a href="#" data-section="files">
+                                <span class="material-icons">folder</span> Fichiers
+                            </a></li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="storage-info">
+                        <span class="material-icons">cloud</span>
+                        <div class="storage-details">
+                            <div class="storage-text">Espace utilisé: 35%</div>
+                            <div class="storage-bar">
+                                <div class="storage-fill" style="width: 35%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="project-creation-content">
+                    <div class="project-header">
+                        <h2>Créer un nouveau projet</h2>
+                        <p class="project-subtitle">Choisissez un modèle d'interview ou créez un projet personnalisé</p>
+                    </div>
+
+                    <div class="project-content">
                 <!-- Projet personnalisé -->
                 <div class="create-custom">
                     <div class="custom-project-card">
@@ -147,10 +206,9 @@
                 </div>
             </div>
 
-            <!-- Actions -->
-            <div class="project-actions">
-                <button class="btn secondary" id="backBtn">Retour</button>
-            </div>
+                    </div>
+                </div>
+            </main>
         </div>
     </div>
 
@@ -163,11 +221,28 @@
                 return;
             }
 
-            // Gestion du bouton retour
-            const backBtn = document.getElementById('backBtn');
-            if (backBtn) {
-                backBtn.addEventListener('click', () => {
+            // Afficher le nom d'utilisateur
+            const userDisplay = document.getElementById('userDisplay');
+            if (userDisplay && user) {
+                userDisplay.innerHTML = `<span class="material-icons">account_circle</span> ${user}`;
+            }
+
+            // Gestion du logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    localStorage.removeItem('glass_user');
+                    localStorage.removeItem('project_type');
                     window.location.href = 'login.html';
+                });
+            }
+
+            // Sidebar toggle
+            const toggleSidebar = document.getElementById('toggleSidebar');
+            const sidebar = document.querySelector('.sidebar');
+            if (toggleSidebar && sidebar) {
+                toggleSidebar.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
                 });
             }
 

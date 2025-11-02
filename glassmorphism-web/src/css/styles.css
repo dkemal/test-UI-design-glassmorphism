@@ -1405,6 +1405,13 @@ input[type="range"]::-webkit-slider-runnable-track {
     border-color: rgba(255, 255, 255, 0.25);
 }
 
+/* ============= PROJECT CREATION WITH SIDEBAR ============= */
+.project-creation-content {
+    padding: 24px;
+    width: 100%;
+    min-height: calc(100vh - 60px);
+}
+
 /* ============= PROJECT KANBAN STYLES ============= */
 .project-kanban {
     padding: 24px;
