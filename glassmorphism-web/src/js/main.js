@@ -42,6 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
 				if (loginBtn) loginBtn.style.display = '';
 				if (logoutBtn) logoutBtn.style.display = 'none';
 				localStorage.removeItem('glass_user');
+				// Rediriger vers la page de login
+				window.location.href = 'login.html';
 			}
 		}
 
