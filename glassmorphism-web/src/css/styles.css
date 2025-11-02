@@ -1404,3 +1404,328 @@ input[type="range"]::-webkit-slider-runnable-track {
     color: rgba(255, 255, 255, 0.95);
     border-color: rgba(255, 255, 255, 0.25);
 }
+
+/* ============= PROJECT KANBAN STYLES ============= */
+.project-kanban {
+    padding: 24px;
+    width: 100%;
+    min-height: calc(100vh - 60px);
+}
+
+.kanban-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    padding: 0 8px;
+}
+
+.project-info h2 {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.project-description {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+}
+
+/* Kanban Board Structure */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+}
+
+.kanban-board.vertical {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+}
+
+.kanban-column {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+}
+
+.column-header {
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.column-content {
+    padding: 16px;
+    min-height: 400px;
+}
+
+.kanban-board.vertical .column-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-count {
+    background: rgba(var(--primary), 0.2);
+    color: rgb(var(--primary));
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Document Cards */
+.document-card {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.document-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(var(--primary), 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.document-card.completed {
+    opacity: 0.8;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.document-card.completed:hover {
+    opacity: 1;
+}
+
+.doc-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(var(--primary), 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doc-icon .material-icons {
+    font-size: 20px;
+    color: rgb(var(--primary));
+}
+
+.doc-info {
+    flex: 1;
+}
+
+.doc-info h4 {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.doc-info p {
+    margin: 0 0 12px 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.doc-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.doc-type {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.doc-priority {
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.doc-priority.high {
+    background: rgba(239, 68, 68, 0.2);
+    color: rgb(239, 68, 68);
+}
+
+.doc-priority.medium {
+    background: rgba(245, 158, 11, 0.2);
+    color: rgb(245, 158, 11);
+}
+
+.doc-priority.low {
+    background: rgba(34, 197, 94, 0.2);
+    color: rgb(34, 197, 94);
+}
+
+.doc-progress {
+    background: rgba(var(--primary), 0.2);
+    color: rgb(var(--primary));
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.doc-completed {
+    background: rgba(34, 197, 94, 0.2);
+    color: rgb(34, 197, 94);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.doc-completed .material-icons {
+    font-size: 12px;
+}
+
+/* Column headers avec icônes */
+.column-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.column-header .material-icons {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Icônes spécifiques par type de document */
+.document-card[data-doc="questions"] .doc-icon {
+    background: rgba(59, 130, 246, 0.15);
+}
+.document-card[data-doc="questions"] .doc-icon .material-icons {
+    color: rgb(59, 130, 246);
+}
+
+.document-card[data-doc="background"] .doc-icon {
+    background: rgba(168, 85, 247, 0.15);
+}
+.document-card[data-doc="background"] .doc-icon .material-icons {
+    color: rgb(168, 85, 247);
+}
+
+.document-card[data-doc="checklist"] .doc-icon {
+    background: rgba(34, 197, 94, 0.15);
+}
+.document-card[data-doc="checklist"] .doc-icon .material-icons {
+    color: rgb(34, 197, 94);
+}
+
+.document-card[data-doc="script"] .doc-icon {
+    background: rgba(245, 158, 11, 0.15);
+}
+.document-card[data-doc="script"] .doc-icon .material-icons {
+    color: rgb(245, 158, 11);
+}
+
+.document-card[data-doc="timeline"] .doc-icon {
+    background: rgba(239, 68, 68, 0.15);
+}
+.document-card[data-doc="timeline"] .doc-icon .material-icons {
+    color: rgb(239, 68, 68);
+}
+
+.document-card[data-doc="briefing"] .doc-icon {
+    background: rgba(6, 182, 212, 0.15);
+}
+.document-card[data-doc="briefing"] .doc-icon .material-icons {
+    color: rgb(6, 182, 212);
+}
+
+.document-card[data-doc="contact"] .doc-icon {
+    background: rgba(139, 69, 19, 0.15);
+}
+.document-card[data-doc="contact"] .doc-icon .material-icons {
+    color: rgb(139, 69, 19);
+}
+
+/* Nouveaux styles pour les documents post-entretien */
+.document-card[data-doc="recording"] .doc-icon {
+    background: rgba(239, 68, 68, 0.15);
+}
+.document-card[data-doc="recording"] .doc-icon .material-icons {
+    color: rgb(239, 68, 68);
+}
+
+.document-card[data-doc="notes"] .doc-icon {
+    background: rgba(245, 158, 11, 0.15);
+}
+.document-card[data-doc="notes"] .doc-icon .material-icons {
+    color: rgb(245, 158, 11);
+}
+
+.document-card[data-doc="timing"] .doc-icon {
+    background: rgba(168, 85, 247, 0.15);
+}
+.document-card[data-doc="timing"] .doc-icon .material-icons {
+    color: rgb(168, 85, 247);
+}
+
+.document-card[data-doc="transcription"] .doc-icon {
+    background: rgba(6, 182, 212, 0.15);
+}
+.document-card[data-doc="transcription"] .doc-icon .material-icons {
+    color: rgb(6, 182, 212);
+}
+
+.document-card[data-doc="editing"] .doc-icon {
+    background: rgba(34, 197, 94, 0.15);
+}
+.document-card[data-doc="editing"] .doc-icon .material-icons {
+    color: rgb(34, 197, 94);
+}
+
+.document-card[data-doc="article"] .doc-icon {
+    background: rgba(59, 130, 246, 0.15);
+}
+.document-card[data-doc="article"] .doc-icon .material-icons {
+    color: rgb(59, 130, 246);
+}
+
+.document-card[data-doc="archive"] .doc-icon {
+    background: rgba(107, 114, 128, 0.15);
+}
+.document-card[data-doc="archive"] .doc-icon .material-icons {
+    color: rgb(107, 114, 128);
+}

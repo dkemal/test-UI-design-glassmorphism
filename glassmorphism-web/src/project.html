@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet - Baskerly</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="top-left">
+                <button id="toggleSidebar" class="icon"><span class="material-icons">menu</span></button>
+                <div class="app-brand">
+                    <span class="material-icons brand-icon">graphic_eq</span>
+                    <h1 class="app-title">Baskerly</h1>
+                </div>
+            </div>
+            <div class="top-right">
+                <button class="btn small notification-btn">
+                    <span class="material-icons">notifications</span>
+                    <span class="notification-badge">2</span>
+                </button>
+                <span id="userDisplay" class="user"><span class="material-icons">account_circle</span> Utilisateur</span>
+                <button id="logoutBtn" class="btn small"><span class="material-icons">logout</span> Logout</button>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <nav>
+                    <div class="menu-section">
+                        <h3 class="menu-title">PROJET</h3>
+                        <ul>
+                            <li><a href="#" id="backToProjects">
+                                <span class="material-icons">arrow_back</span> Retour aux projets
+                            </a></li>
+                            <li class="active"><a href="#" data-section="kanban">
+                                <span class="material-icons">view_kanban</span> Documents
+                            </a></li>
+                            <li><a href="#" data-section="settings">
+                                <span class="material-icons">settings</span> Paramètres
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3 class="menu-title">OUTILS</h3>
+                        <ul>
+                            <li><a href="#" data-section="transcription">
+                                <span class="material-icons">record_voice_over</span> Transcription
+                            </a></li>
+                            <li><a href="#" data-section="notes">
+                                <span class="material-icons">note</span> Notes
+                            </a></li>
+                            <li><a href="#" data-section="files">
+                                <span class="material-icons">folder</span> Fichiers
+                            </a></li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="storage-info">
+                        <span class="material-icons">cloud</span>
+                        <div class="storage-details">
+                            <div class="storage-text">Espace utilisé: 45%</div>
+                            <div class="storage-bar">
+                                <div class="storage-fill" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="project-kanban">
+                    <div class="kanban-header">
+                        <div class="project-info">
+                            <h2 id="projectTitle">Interview Politique</h2>
+                            <p class="project-description">Gestion des documents pour votre interview</p>
+                        </div>
+                        <button class="btn primary" id="newDocumentBtn">
+                            <span class="material-icons">add</span> Nouveau document
+                        </button>
+                    </div>
+                    
+                    <div class="kanban-board vertical">
+                        <!-- Colonne: Préparation -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <h3><span class="material-icons">assignment</span> Préparation</h3>
+                                <span class="task-count">4</span>
+                            </div>
+                            <div class="column-content" id="preparation-column">
+                                <div class="document-card" data-doc="questions">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">help_outline</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Questions d'interview</h4>
+                                        <p>Préparer les questions principales et de relance</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Questions</span>
+                                            <span class="doc-priority high">Urgent</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="document-card" data-doc="background">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">search</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Recherche de contexte</h4>
+                                        <p>Documenter le background de l'invité et l'actualité</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Recherche</span>
+                                            <span class="doc-priority high">Urgent</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="document-card" data-doc="checklist">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">checklist</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Checklist matériel</h4>
+                                        <p>Vérifier l'équipement et l'environnement d'enregistrement</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Checklist</span>
+                                            <span class="doc-priority medium">Important</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="document-card" data-doc="briefing">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">info</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Briefing invité</h4>
+                                        <p>Informer l'invité sur le déroulement et les consignes</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Briefing</span>
+                                            <span class="doc-priority low">Normal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonne: Entretien -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <h3><span class="material-icons">mic</span> Entretien</h3>
+                                <span class="task-count">3</span>
+                            </div>
+                            <div class="column-content" id="interview-column">
+                                <div class="document-card" data-doc="recording">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">fiber_manual_record</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Enregistrement audio</h4>
+                                        <p>Capturer l'interview avec qualité professionnelle</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Audio</span>
+                                            <span class="doc-priority high">En direct</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="document-card" data-doc="notes">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">note_alt</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Prise de notes</h4>
+                                        <p>Noter les moments clés et citations importantes</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Notes</span>
+                                            <span class="doc-priority medium">Live</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="document-card" data-doc="timing">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">timer</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Gestion du temps</h4>
+                                        <p>Surveiller la durée et respecter le planning</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Timing</span>
+                                            <span class="doc-priority low">Suivi</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colonne: Post-entretien -->
+                        <div class="kanban-column">
+                            <div class="column-header">
+                                <h3><span class="material-icons">edit_note</span> Post-entretien</h3>
+                                <span class="task-count">4</span>
+                            </div>
+                            <div class="column-content" id="post-column">
+                                <div class="document-card" data-doc="transcription">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">transcribe</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Transcription</h4>
+                                        <p>Transcrire l'enregistrement en texte</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Transcription</span>
+                                            <span class="doc-priority high">À faire</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="document-card" data-doc="editing">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">content_cut</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Montage audio</h4>
+                                        <p>Nettoyer et monter l'enregistrement</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Montage</span>
+                                            <span class="doc-priority medium">Planifié</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="document-card" data-doc="article">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">article</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Rédaction article</h4>
+                                        <p>Rédiger l'article basé sur l'interview</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Article</span>
+                                            <span class="doc-priority medium">Planifié</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="document-card" data-doc="archive">
+                                    <div class="doc-icon">
+                                        <span class="material-icons">archive</span>
+                                    </div>
+                                    <div class="doc-info">
+                                        <h4>Archivage</h4>
+                                        <p>Sauvegarder et classer tous les documents</p>
+                                        <div class="doc-meta">
+                                            <span class="doc-type">Archive</span>
+                                            <span class="doc-priority low">Final</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifier si l'utilisateur est connecté
+            const user = localStorage.getItem('glass_user');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Afficher le nom d'utilisateur
+            const userDisplay = document.getElementById('userDisplay');
+            if (userDisplay && user) {
+                userDisplay.innerHTML = `<span class="material-icons">account_circle</span> ${user}`;
+            }
+
+            // Mettre à jour le titre du projet selon le type choisi
+            const projectType = localStorage.getItem('project_type');
+            const projectTitle = document.getElementById('projectTitle');
+            if (projectTitle && projectType) {
+                const titles = {
+                    'politique': 'Interview Politique',
+                    'entreprise': 'Interview Entreprise',
+                    'sport': 'Interview Sportive',
+                    'culture': 'Interview Culturelle',
+                    'science': 'Interview Scientifique',
+                    'social': 'Interview Sociale',
+                    'custom': 'Projet Personnalisé'
+                };
+                projectTitle.textContent = titles[projectType] || 'Mon Projet';
+            }
+
+            // Gestion du bouton retour
+            const backBtn = document.getElementById('backToProjects');
+            if (backBtn) {
+                backBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = 'create-project.html';
+                });
+            }
+
+            // Gestion du logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    localStorage.removeItem('glass_user');
+                    localStorage.removeItem('project_type');
+                    window.location.href = 'login.html';
+                });
+            }
+
+            // Gestion des cartes de documents - clic pour aller à la transcription
+            const documentCards = document.querySelectorAll('.document-card');
+            documentCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    window.location.href = 'transcription.html';
+                });
+            });
+
+            // Gestion du bouton nouveau document
+            const newDocBtn = document.getElementById('newDocumentBtn');
+            if (newDocBtn) {
+                newDocBtn.addEventListener('click', () => {
+                    window.location.href = 'transcription.html';
+                });
+            }
+
+            // Sidebar toggle
+            const toggleSidebar = document.getElementById('toggleSidebar');
+            const sidebar = document.querySelector('.sidebar');
+            if (toggleSidebar && sidebar) {
+                toggleSidebar.addEventListener('click', () => {
+                    sidebar.classList.toggle('collapsed');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

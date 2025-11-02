@@ -176,7 +176,7 @@
             if (customProjectBtn) {
                 customProjectBtn.addEventListener('click', () => {
                     localStorage.setItem('project_type', 'custom');
-                    window.location.href = 'transcription.html';
+                    window.location.href = 'project.html';
                 });
             }
 
@@ -186,7 +186,7 @@
                 card.addEventListener('click', () => {
                     const template = card.getAttribute('data-template');
                     localStorage.setItem('project_type', template);
-                    window.location.href = 'transcription.html';
+                    window.location.href = 'project.html';
                 });
             });
         });
