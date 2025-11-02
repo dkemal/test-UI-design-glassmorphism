@@ -56,9 +56,9 @@
                     const password = document.getElementById('loginPassword').value.trim();
                     
                     if (username && password) {
-                        // Store user and redirect to main app
+                        // Store user and redirect to project creation
                         localStorage.setItem('glass_user', username);
-                        window.location.href = 'transcription.html';
+                        window.location.href = 'create-project.html';
                     }
                 });
             }
@@ -67,14 +67,14 @@
             if (demoBtn) {
                 demoBtn.addEventListener('click', () => {
                     localStorage.setItem('glass_user', 'Demo User');
-                    window.location.href = 'transcription.html';
+                    window.location.href = 'create-project.html';
                 });
             }
 
             // Check if already logged in
             const existingUser = localStorage.getItem('glass_user');
             if (existingUser) {
-                window.location.href = 'transcription.html';
+                window.location.href = 'create-project.html';
             }
         });
     </script>

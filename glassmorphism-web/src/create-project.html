@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un projet - Baskerly</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="project-creation-screen">
+        <div class="project-container">
+            <div class="project-header">
+                <div class="app-brand-login">
+                    <span class="material-icons brand-icon">graphic_eq</span>
+                    <h1>Baskerly</h1>
+                </div>
+                <h2>Créer un nouveau projet</h2>
+                <p class="project-subtitle">Choisissez un modèle d'interview ou créez un projet personnalisé</p>
+            </div>
+
+            <div class="project-content">
+                <!-- Projet personnalisé -->
+                <div class="create-custom">
+                    <div class="custom-project-card">
+                        <div class="custom-illustration">
+                            <span class="material-icons">add_circle</span>
+                        </div>
+                        <h3>Projet personnalisé</h3>
+                        <p>Créez votre propre interview à partir de zéro</p>
+                        <button class="btn primary" id="customProjectBtn">Commencer</button>
+                    </div>
+                </div>
+
+                <!-- Modèles d'interviews -->
+                <div class="project-templates">
+                    <h3>Modèles d'interviews</h3>
+                    <div class="templates-grid">
+                        <!-- Interview Politique -->
+                        <div class="template-card" data-template="politique">
+                            <div class="template-illustration">
+                                <div class="illustration-content">
+                                    <span class="material-icons">account_balance</span>
+                                    <div class="illustration-bg"></div>
+                                </div>
+                            </div>
+                            <div class="template-info">
+                                <h4>Interview Politique</h4>
+                                <p>Questions préparées pour interviewer des élus et personnalités politiques</p>
+                                <div class="template-meta">
+                                    <span class="duration">45-60 min</span>
+                                    <span class="questions">25 questions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interview Entreprise -->
+                        <div class="template-card" data-template="entreprise">
+                            <div class="template-illustration">
+                                <div class="illustration-content">
+                                    <span class="material-icons">business</span>
+                                    <div class="illustration-bg"></div>
+                                </div>
+                            </div>
+                            <div class="template-info">
+                                <h4>Interview Entreprise</h4>
+                                <p>Modèle pour interviewer des dirigeants et entrepreneurs</p>
+                                <div class="template-meta">
+                                    <span class="duration">30-45 min</span>
+                                    <span class="questions">18 questions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interview Sportive -->
+                        <div class="template-card" data-template="sport">
+                            <div class="template-illustration">
+                                <div class="illustration-content">
+                                    <span class="material-icons">sports</span>
+                                    <div class="illustration-bg"></div>
+                                </div>
+                            </div>
+                            <div class="template-info">
+                                <h4>Interview Sportive</h4>
+                                <p>Questions adaptées pour les athlètes et personnalités sportives</p>
+                                <div class="template-meta">
+                                    <span class="duration">20-30 min</span>
+                                    <span class="questions">15 questions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interview Culturelle -->
+                        <div class="template-card" data-template="culture">
+                            <div class="template-illustration">
+                                <div class="illustration-content">
+                                    <span class="material-icons">palette</span>
+                                    <div class="illustration-bg"></div>
+                                </div>
+                            </div>
+                            <div class="template-info">
+                                <h4>Interview Culturelle</h4>
+                                <p>Modèle pour artistes, écrivains et créateurs</p>
+                                <div class="template-meta">
+                                    <span class="duration">40-50 min</span>
+                                    <span class="questions">20 questions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interview Scientifique -->
+                        <div class="template-card" data-template="science">
+                            <div class="template-illustration">
+                                <div class="illustration-content">
+                                    <span class="material-icons">science</span>
+                                    <div class="illustration-bg"></div>
+                                </div>
+                            </div>
+                            <div class="template-info">
+                                <h4>Interview Scientifique</h4>
+                                <p>Questions pour chercheurs et experts scientifiques</p>
+                                <div class="template-meta">
+                                    <span class="duration">50-60 min</span>
+                                    <span class="questions">22 questions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interview Sociale -->
+                        <div class="template-card" data-template="social">
+                            <div class="template-illustration">
+                                <div class="illustration-content">
+                                    <span class="material-icons">groups</span>
+                                    <div class="illustration-bg"></div>
+                                </div>
+                            </div>
+                            <div class="template-info">
+                                <h4>Interview Sociale</h4>
+                                <p>Modèle pour aborder les enjeux sociétaux et humanitaires</p>
+                                <div class="template-meta">
+                                    <span class="duration">35-45 min</span>
+                                    <span class="questions">16 questions</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="project-actions">
+                <button class="btn secondary" id="backBtn">Retour</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifier si l'utilisateur est connecté
+            const user = localStorage.getItem('glass_user');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Gestion du bouton retour
+            const backBtn = document.getElementById('backBtn');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    window.location.href = 'login.html';
+                });
+            }
+
+            // Gestion du projet personnalisé
+            const customProjectBtn = document.getElementById('customProjectBtn');
+            if (customProjectBtn) {
+                customProjectBtn.addEventListener('click', () => {
+                    localStorage.setItem('project_type', 'custom');
+                    window.location.href = 'transcription.html';
+                });
+            }
+
+            // Gestion des modèles de projets
+            const templateCards = document.querySelectorAll('.template-card');
+            templateCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const template = card.getAttribute('data-template');
+                    localStorage.setItem('project_type', template);
+                    window.location.href = 'transcription.html';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
